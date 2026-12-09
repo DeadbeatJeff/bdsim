@@ -1,30 +1,28 @@
-function py_bdsim = bdsim_bridge (action = "get", repo_path = "")
-  persistent mod_cache;
+function [py_bin, src_dir] = bdsim_bridge (action = "get", repo_path = "")
+  persistent cached_py cached_src;
 
-  if (strcmp (action, "init"))
-    if (exist ("pyexec", "file") != 2 && exist ("pyexec", "builtin") != 5)
-      try
-        pkg load pythonic;
-      catch
-        error ("bdsim:nopythonic", ...
-               "GNU Octave 'pythonic' package is required. Install via: pkg install -forge pythonic");
-      end_try_catch
-    endif
-
-    pyexec ("import sys");
-    if (! isempty (repo_path))
-      cmd = sprintf ("sys.path.insert(0, r'%s') if r'%s' not in sys.path else None", ...
-                     repo_path, repo_path);
-      pyexec (cmd);
-    endif
-
-    mod_cache = pyimport ("bdsim");
-    py_bdsim = mod_cache;
-    return;
+  if (strcmp (action, "init") && ! isempty (repo_path))
+    cached_src = repo_path;
   endif
 
-  if (isempty (mod_cache))
-    mod_cache = bdsim_bridge ("init", repo_path);
+  if (isempty (cached_py))
+    dev_venv = fullfile (getenv ("HOME"), "Documents", "GitHub", "Code", "python", "bdsim", ".venv", "bin", "python");
+    if (exist (dev_venv, "file"))
+      cached_py = dev_venv;
+    else
+      cached_py = "python3";
+    endif
   endif
-  py_bdsim = mod_cache;
+
+  if (isempty (cached_src))
+    dev_src = fullfile (getenv ("HOME"), "Documents", "GitHub", "Code", "python", "bdsim", "src");
+    if (exist (dev_src, "dir"))
+      cached_src = dev_src;
+    else
+      cached_src = "";
+    endif
+  endif
+
+  py_bin = cached_py;
+  src_dir = cached_src;
 endfunction

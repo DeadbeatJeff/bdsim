@@ -1,1 +1,7 @@
--e .[dev]
+numpy
+scipy
+matplotlib
+ansitable
+colored
+PySide6
+-e .

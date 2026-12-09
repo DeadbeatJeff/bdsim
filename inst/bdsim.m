@@ -1,35 +1,31 @@
-function out = bdsim (arg = "")
+function bdsim (arg = "")
   ## -*- texinfo -*-
   ## @deftypefn  {} {} bdsim ()
   ## @deftypefnx {} {} bdsim (@var{modelfile})
-  ## @deftypefnx {} {@var{sim} =} bdsim ("engine")
   ## Launch the @code{bdedit} graphical block diagram editor (similar to typing
-  ## @code{simulink} in MATLAB), or return a @code{BDSim} simulation engine instance.
+  ## @code{simulink} in MATLAB).
   ## @end deftypefn
 
-  py_bd = bdsim_bridge ("get");
+  [py_bin, src_dir] = bdsim_bridge ("get");
+  venv_bin_dir = fileparts (py_bin);
+  bdedit_exe = fullfile (venv_bin_dir, "bdedit");
 
-  if (strcmpi (arg, "engine"))
-    out = py_bd.BDSim ();
-    return;
+  if (exist (bdedit_exe, "file"))
+    launcher = sprintf ("\"%s\"", bdedit_exe);
+  elseif (! isempty (src_dir))
+    launcher = sprintf ("PYTHONPATH=\"%s\" \"%s\" -m bdedit.bdedit", src_dir, py_bin);
+  else
+    launcher = sprintf ("\"%s\" -m bdedit.bdedit", py_bin);
   endif
 
-  ## Launch bdedit GUI asynchronously so Qt/PySide does not block Octave
   if (isempty (arg))
-    cmd = "python3 -m bdsim.bdedit >/dev/null 2>&1 &";
+    cmd = sprintf ("%s &", launcher);
   else
     if (! exist (arg, "file"))
       error ("bdsim:filenotfound", "Model file not found: %s", arg);
     endif
-    cmd = sprintf ("python3 -m bdsim.bdedit \"%s\" >/dev/null 2>&1 &", arg);
+    cmd = sprintf ("%s \"%s\" &", launcher, arg);
   endif
 
-  status = system (cmd);
-  if (status != 0)
-    error ("bdsim:guifailed", "Failed to launch bdedit. Ensure bdsim[editor] is installed.");
-  endif
-
-  if (nargout > 0)
-    out = py_bd.BDSim ();
-  endif
+  system (cmd);
 endfunction

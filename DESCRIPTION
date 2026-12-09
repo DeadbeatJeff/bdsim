@@ -5,7 +5,7 @@ Author: Peter Corke (Python core), Jeffrey (Octave wrapper)
 Maintainer: Jeffrey
 Title: Block Diagram Simulator for GNU Octave
 Description: Simulink-style block diagram simulation and graphical editor (bdedit) for GNU Octave, wrapping the bdsim Python simulation engine.
-Depends: octave (>= 8.0.0), pythonic (>= 0.1.3)
+Depends: octave (>= 8.0.0)
 Categories: Simulation, Control
 License: MIT
 Url: https://github.com/DeadbeatJeff/bdsim
