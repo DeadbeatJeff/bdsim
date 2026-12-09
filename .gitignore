@@ -19,9 +19,6 @@ untitled*.py
 docs/CSM/**
 docs/paper1/**
 
-# MATLAB
-*.m
-
 # C extensions
 *.so
 
