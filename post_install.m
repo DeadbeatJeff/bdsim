@@ -1,12 +1,4 @@
 function post_install (desc)
-  ## Optional: install Python package into current Python environment
-  ## Assumes `python3` on PATH is the same interpreter used by `pythonic`
-  src_root = pwd ();
-  if (exist (fullfile (src_root, "pyproject.toml"), "file"))
-    [status, out] = system ("python3 -m pip install --no-build-isolation --no-deps .");
-    if (status != 0)
-      warning ("bdsim:post_install", ...
-               "Could not auto-pip-install bdsim Python backend:\n%s\nInstall manually in your venv.", out);
-    endif
-  endif
+  printf ("bdsim %s installed for GNU Octave.\n", desc.version);
+  printf ("Ensure Python dependencies are installed (`pip install bdsim[editor]`) or activate your .venv before running `bdsim`.\n");
 endfunction
