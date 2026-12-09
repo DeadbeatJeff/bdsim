@@ -1,0 +1,2 @@
+## Executed automatically on `pkg unload bdsim`
+## Keep cleanup lightweight; Python interpreter stays alive in pythonic
