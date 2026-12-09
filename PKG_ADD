@@ -1,8 +1,8 @@
 ## Executed automatically on `pkg load bdsim`
 pkg_dir = fileparts (mfilename ("fullpath"));
-## Add parent repo dir if running from source tree, or installed python package
-if (exist (fullfile (pkg_dir, "bdsim", "__init__.py"), "file"))
-  bdsim_bridge ("init", pkg_dir);
+src_dir = fullfile (pkg_dir, "src");
+if (exist (fullfile (src_dir, "bdsim", "__init__.py"), "file"))
+  bdsim_bridge ("init", src_dir);
 else
   bdsim_bridge ("init");
 endif
